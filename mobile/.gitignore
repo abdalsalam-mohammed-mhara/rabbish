@@ -1,0 +1,6 @@
+# Signing key and its password: keep a private backup, never commit.
+keystore/
+**/key.properties
+# Real Firebase / Google values. Only the example is committed.
+config/*.json
+!config/*.example.json

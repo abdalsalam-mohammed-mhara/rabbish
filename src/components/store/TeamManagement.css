@@ -1,0 +1,589 @@
+/* ═══════════════════════════════════════════
+   👥 TEAM & BRANCH MANAGEMENT - MODERN REDESIGN
+   ═══════════════════════════════════════════ */
+
+.team-mgmt-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  direction: rtl;
+  width: 100%;
+}
+
+/* ═══ Header ═══ */
+.team-mgmt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.75rem 2rem;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.team-tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(15, 118, 110, 0.08);
+  color: var(--color-primary);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.team-header-info h1 {
+  font-weight: 800;
+  margin: 0 0 0.3rem 0;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.team-header-info p {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 600px;
+}
+
+.team-quick-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.stat-pill.secondary {
+  color: #d97706;
+}
+
+/* ═══ Alert Toast ═══ */
+.team-alert-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.team-alert-toast.success {
+  background: rgba(16, 185, 129, 0.1);
+  color: #065f46;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.team-alert-toast.error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #991b1b;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.close-alert-btn {
+  margin-right: auto;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  opacity: 0.7;
+}
+
+.close-alert-btn:hover {
+  opacity: 1;
+}
+
+/* ═══ Tabs Bar ═══ */
+.team-tabs-bar {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  width: fit-content;
+}
+
+.team-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.35rem;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.team-nav-tab:hover {
+  color: var(--color-text);
+}
+
+.team-nav-tab.active {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+}
+
+/* ═══ Tab Contents ═══ */
+.team-tab-content,
+.branches-tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.create-member-card,
+.create-branch-card {
+  padding: 1.75rem;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.card-section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-badge.primary {
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--color-primary);
+}
+
+.icon-badge.amber {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.card-section-title h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.2rem 0;
+}
+
+.card-section-title p {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.team-modern-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+/* ═══ Permission Pills Row ═══ */
+.permissions-selection-box {
+  background: var(--color-bg-pure);
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.permissions-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.permissions-pills-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.perm-pill-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--color-surface-elevated);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.perm-pill-card:hover {
+  border-color: rgba(15, 118, 110, 0.3);
+}
+
+.perm-pill-card.active {
+  border-color: var(--color-primary);
+  background: rgba(15, 118, 110, 0.04);
+}
+
+.perm-checkbox-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-bg-pure);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.perm-pill-card.active .perm-checkbox-circle {
+  border-color: var(--color-primary);
+  background: var(--color-primary-50);
+}
+
+.perm-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.perm-text-group strong {
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+.perm-text-group small {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.form-submit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.add-member-btn,
+.add-branch-btn {
+  padding: 0.85rem 1.6rem;
+  font-size: 0.95rem;
+}
+
+/* ═══ Team Cards Grid ═══ */
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.team-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.member-card {
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.member-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  position: relative;
+}
+
+.member-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+}
+
+.member-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 0.15rem 0;
+  color: var(--color-text);
+}
+
+.member-email {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  display: block;
+}
+
+.member-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.member-role-badge.seller {
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--color-primary);
+}
+
+.member-role-badge.driver {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+.member-card-body {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.permissions-summary-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.member-perms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.perm-chip {
+  padding: 0.2rem 0.6rem;
+  background: rgba(15, 23, 42, 0.04);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.no-perms-chip {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.member-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.member-status-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: #059669;
+  font-weight: 700;
+}
+
+/* ═══ Branches Cards Grid ═══ */
+.branches-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.branch-card {
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.branch-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.branch-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.branch-header-texts {
+  flex: 1;
+}
+
+.branch-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 0.2rem 0;
+}
+
+.branch-status-tag {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.branch-status-tag.active {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.branch-status-tag.closed {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.delete-branch-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  transition: all 0.2s;
+}
+
+.delete-branch-btn:hover {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.branch-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.branch-info-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+}
+
+.branch-info-row .row-icon {
+  color: var(--color-text-muted);
+}
+
+/* ═══ Empty State ═══ */
+.empty-team-state {
+  text-align: center;
+  padding: 3.5rem 2rem;
+}
+
+.empty-icon-muted {
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.empty-team-state h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.empty-team-state p {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 992px) {
+  .form-inputs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .permissions-pills-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .team-mgmt-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .form-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-tabs-bar {
+    width: 100%;
+  }
+  .team-nav-tab {
+    flex: 1;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,24 @@
+name: rabbish_driver
+description: Rabbish Driver — internal delivery & fleet tool for drivers employed by a Rabbish store.
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  rabbish_core:
+    path: ../packages/rabbish_core
+  provider: ^6.1.2
+  geolocator: ^14.2.0
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

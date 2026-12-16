@@ -1,0 +1,52 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local only
+.claude/
+.firebase/
+*.sqlite
+*.sqlite-*
+.phpunit.result.cache
+# APK files are published on the Releases page
+*.apk
+*.aab
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.p12
+key.properties
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+# Build output and machine-specific files
+.dart_tool/
+build/
+local.properties
+.flutter-plugins*
+releases/*.md

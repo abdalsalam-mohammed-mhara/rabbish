@@ -1,0 +1,23 @@
+name: rabbish_store
+description: Rabbish for Stores — inventory, orders, fleet and finance for salvage-parts stores.
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  rabbish_core:
+    path: ../packages/rabbish_core
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
